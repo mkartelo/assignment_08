@@ -43,6 +43,7 @@ HOME_RADIUS_KM = 2.5
 WORK_RADIUS_KM = 2.5
 MAX_DETOUR_KM = 2.5
 
+
 def classify_visits(visits: pd.DataFrame) -> pd.DataFrame:
     """`visits` (from add_features) with a new `reason` column: one of the five
     reasons in settings.REASONS for every row.

@@ -65,7 +65,6 @@ def points_in_zips(frame: pd.DataFrame, lat: str, lon: str,
     )
     joined = joined.loc[~joined.index.duplicated(keep="first")]
     return joined["zip"].reindex(frame.index)
-    
 
 
 def add_zips(customers: pd.DataFrame, zips: gpd.GeoDataFrame) -> pd.DataFrame:

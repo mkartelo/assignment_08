@@ -1,12 +1,11 @@
-Write your reflection here.
+One of the most interesting things I learned from this assignment was how feature engineering can improve rule-based classification. The original classifier relied only on time and had an overall agreement of 76.7% with the validation set. After incorporating work locations, haversine distance, and commute detours, the agreement for near-home visits increased from 53.45% to 90.18%, while the other category increased from 0% to 82.5%. This helped me understand how using both time and location can lead to more accurate classifications.
 
-See reflection.md for what makes a good reflection — be specific, use the
-terminology from this assignment (heatmap, violin plot, interactive chart, hover,
-Folium marker, popup, choropleth, GeoJSON, polygon, spatial join,
-point-in-polygon, coordinate reference system, projection, centroid, haversine
-distance, feature engineering, rule-based classification, validation set,
-agreement, anchor, site score), and make it actionable.
+I struggled with the spatial join because the initial unit tests passed, but running the code on the full dataset produced an error involving duplicate index labels. I learned that a point-in-polygon operation can return multiple matches and that passing a unit test does not guarantee that the code will work on a larger dataset. I also learned why choosing the correct coordinate reference system and projection matters when calculating the centroid of a ZIP code polygon. I would like to practice working with GeoJSON and spatial joins so I can troubleshoot these problems more independently.
 
-Two questions to answer along the way:
-- Why does the "where members live" map point to the wrong place?
-- What can't this data tell you? (Think about the members who live in Clay.)
+The different visualizations helped me understand the data from multiple perspectives. The heatmap showed that weekday orders were concentrated around 7 a.m., while weekend demand occurred later in the morning. The violin plots displayed the distribution of order totals rather than just averages. I also found the interactive charts and Folium maps helpful because features such as hover information, markers, and popups made it easier to explore the data.
+
+The most meaningful finding was that the choropleth showing where members live does not necessarily identify the best location for a new coffee shop. Clay has many loyalty members, but people do not always purchase coffee near their homes. They may purchase it near work or during their commute. Using an anchor ZIP for each visit gives a better understanding of where existing purchasing activity is concentrated. The site score also considers proximity to existing shops and competitors, making it more useful than simply counting where members live.
+
+However, the data cannot tell us whether members who live in Clay would purchase coffee closer to home if a shop were available there. Their current purchasing behavior may be influenced by the absence of a nearby location. The data also does not capture potential customers who are not loyalty members. Before making a final decision, I would recommend surveying Clay residents and researching foot traffic, rental costs, and potential demand.
+
+Going forward, I would like to practice selecting distance thresholds and evaluating classifiers. I want to better understand how changing individual rules affects classification agreement and whether improvements in accuracy lead to more reliable business recommendations.
