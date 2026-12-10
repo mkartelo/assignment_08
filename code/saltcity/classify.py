@@ -39,7 +39,9 @@ from .settings import (  # noqa: F401  (OTHER: the baseline never uses it — ye
 WORK_STARTS_BY = 10.0     # hour: weekday visits before this are the commute in
 WORK_ENDS_BY = 15.5       # hour: weekday visits before this are during work
 EVENING_ENDS_BY = 19.5    # hour: weekday visits before this are the commute home
-
+HOME_RADIUS_KM = 2.5
+WORK_RADIUS_KM = 2.5
+MAX_DETOUR_KM = 2.5
 
 def classify_visits(visits: pd.DataFrame) -> pd.DataFrame:
     """`visits` (from add_features) with a new `reason` column: one of the five
@@ -51,15 +53,25 @@ def classify_visits(visits: pd.DataFrame) -> pd.DataFrame:
     the reason of the first one that is true, or the default. Improve it.
     """
     result = visits.copy()
-    weekday = result["weekday"]
+    weekday = result["weekday"] & result["has_work"]
     hour = result["hour"]
+
+    far_from_home = result["d_home"] > HOME_RADIUS_KM
+    far_from_work = result["d_work"] > WORK_RADIUS_KM
+    large_detour = result["detour"] > MAX_DETOUR_KM
+
+    other = far_from_home & (
+        ~weekday | (far_from_work & large_detour)
+    )
+
     result["reason"] = np.select(
         [
+            other,
             weekday & (hour < WORK_STARTS_BY),
             weekday & (hour < WORK_ENDS_BY),
             weekday & (hour < EVENING_ENDS_BY),
         ],
-        [ON_THE_WAY_TO_WORK, DURING_WORK, ON_THE_WAY_HOME],
+        [OTHER, ON_THE_WAY_TO_WORK, DURING_WORK, ON_THE_WAY_HOME],
         default=NEAR_HOME,
     )
     return result
